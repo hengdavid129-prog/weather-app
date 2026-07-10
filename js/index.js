@@ -1,8 +1,5 @@
-const API_KEY = "1cbca22c119400d70c3ebad2bce03e5d";
-const CURRENT_WEATHER = "https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}&units=metric";
-const Reverse_Geocoding = 'http://api.openweathermap.org/geo/1.0/reverse?lat={lat}&lon={lon}&limit=1&appid={API key}';
-const HOURLY_WEATHER = 'https://api.openweathermap.org/data/2.5/forecast?lat={lat}&lon={lon}&appid={API key}&units=metric';
-const SEARCH_API = 'https://api.openweathermap.org/data/2.5/weather?q={city name}&appid={API key}&units=metric';
+import {readFromOpenWeatherMap, API_KEY, CURRENT_WEATHER, Reverse_Geocoding, HOURLY_WEATHER, SEARCH_API} from './fetch.js';
+import {getNearbyCoordinates, formatDateTime, formatHour} from './helper.js';
 
 window.onload = function() {
     window.navigator.geolocation.getCurrentPosition(position => {
@@ -73,7 +70,7 @@ async function loadCurrentWeather(latitude, longitude) {
 
     const weather_data = await readFromOpenWeatherMap(weather_url);
 
-    console.log(weather_data.dt);
+    // console.log(weather_data);
 
     const {weather:[{icon, main}], main: {temp, feels_like}, sys:{sunrise, sunset}, dt} = weather_data;
 
@@ -265,68 +262,4 @@ async function loadNearbyWeather(latitude, longitude) {
             </div>
         </div>
     `;
-}
-
-async function readFromOpenWeatherMap(url) {
-    try {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`)
-        }
-
-        const weather_data = await response.json();
-        return weather_data;
-        
-
-    } catch(error) {
-        console.log('Fetch operation failed', error.message);
-        throw error;
-    }
-}
-
-function formatDateTime(dt) {
-    const date = new Date(dt * 1000);
-    const day = String(date.getUTCDate()).padStart(2, '0');
-    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-    const year = date.getUTCFullYear();
-    
-    return `${day}.${month}.${year}`;
-}
-
-function formatHour(timestr) {
-    let h =  parseInt(timestr.split(':')[0], 10);
-
-    const period = h >= 12 ? 'PM' : 'AM';
-
-    h = h % 12 || 12
-
-    return `${h} ${period}`;
-}
-
-/**
- * Adds a specific distance in kilometers to an existing latitude and longitude.
- * @param {number} lat - The starting latitude
- * @param {number} lon - The starting longitude
- * @param {number} distanceKm - The distance to add in kilometers (e.g., 10 or 20)
- * @returns {object} An object containing the new coordinates for North, South, East, and West
- */
-
-function getNearbyCoordinates(lat, lon, distanceKm = 20) {
-    // 1 degree of latitude is roughly 111.32 km
-    const kmPerDegree = 111.32;
-
-    // Calculate Latitude offset (North/South)
-    const latOffset = distanceKm / kmPerDegree;
-
-    // Calculate Longitude offset (East/West)
-    // We must convert latitude to radians to use Math.cos()
-    const latRadians = lat * (Math.PI / 180);
-    const lonOffset = distanceKm / (kmPerDegree * Math.cos(latRadians));
-
-    return {
-        northPoint: { lat: lat + latOffset, lon: lon },
-        southPoint: { lat: lat - latOffset, lon: lon },
-        eastPoint:  { lat: lat, lon: lon + lonOffset },
-        westPoint:  { lat: lat, lon: lon - lonOffset }
-    };
 }
