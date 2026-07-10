@@ -1,0 +1,4 @@
+# Ignore Mac system folders
+.DS_Store
+.AppleDouble
+.LSOverride

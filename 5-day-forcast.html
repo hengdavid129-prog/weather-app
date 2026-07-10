@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Weather</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h3 class="header-title">MY WEATHER</h3>
+            <div class="input-group" style="width: 330px;">
+                <input type="text" class="form-control" id="search-input" placeholder="">
+                <div class="input-group-append">
+                    <button id="search-btn" class="btn btn-outline-secondary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <div class="nav-bar">
+            <div class="nav-item active"> <a href="index.html">Today</a> </div>
+            <div class="nav-item"> <a href="5-day-forcast.html">5-day forecast</a></div>
+        </div>
+
+        <div class="main-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="weather-card">
+                        <div class="weather-title">
+                            <div class="title">CURRENT WEATHER</div>
+                            <div class="date"></div>
+                        </div>
+                        <div class="current-weather-content">
+                            <div class="current-weather-icon">
+                                <div class="icon-container">
+                                    <img alt="Weather Icon">
+                                </div>
+                                <div class="icon-description"></div>
+                            </div>
+                            <div class="current-weather-temp">
+                                <div class="temp"></div>
+                                <div class="real-feel-temp"></div>
+                            </div>
+                            <div class="sun-time">
+                                <div class="sun-rise"></div>
+                                <div class="sun-set"></div>
+                                <div class="duration"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="weather-card">
+                        <div class="weather-title">
+                            HOURLY
+                        </div>
+                        <table class="hourly-weather-table">
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="weather-card">
+                        <div class="weather-title">
+                            NEARBY PLACES
+                        </div>
+                        <div class="nearby-location">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/index.js"></script>
+</body>
+</html>
